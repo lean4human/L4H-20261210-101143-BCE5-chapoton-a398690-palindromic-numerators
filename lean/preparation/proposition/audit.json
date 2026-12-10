@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At q=0 the sum contains one term j=0, the angle is π/2 and A(r,0)=1 for every permitted r. The upper summation endpoint j=2q is included.",
+      "clause": "signed-sine-sum",
+      "conclusion": "The auxiliary real-valued definition gives the exact coefficient input A(r,q) for the subsequent generating-series assertion, preserving the simplified normalization.",
+      "definitions": "The normalizing inverse, sum over Finset.range (2*q+1), factor (-1)^(r*j), sine angle and signed integer exponent are termwise identical. The angle simplifies from (2j+1)2π/(8q+4) to (2j+1)π/(2(2q+1)).",
+      "dependencies": "Mathlib supplies finite sums, real sine, real inverse and integer powers. The explicitly typed exponent 2-(r:ℤ) preserves the source negative exponent.",
+      "hypotheses": "The intended parameters are integers r≥3 and q≥0, so the positivity of 2q+1 and of the sine values makes the real division and negative integer powers legitimate.",
+      "nonvacuity": "For every natural q the finite index range is inhabited and the denominator and sine values are nonzero. Thus the auxiliary definition represents an ordinary finite real sum.",
+      "quantifiers": "The source uses n≥3 and k≥0 for the original table. Renaming these to r and q gives precisely the domain reached by natural r=n+3 and q≥0 in the target.",
+      "scope_and_credit": "OEIS A398690 COMMENTS line 204 defines this simplified sum, with a reference to A107735. The normalization is Chapoton’s A398690 normalization and the target uses it throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The series begins with q=0 and the row family begins with n=0. The shift yields r=3 at that first row.",
+      "clause": "row-generating-series",
+      "conclusion": "PowerSeries.mk represents F_n as the entire formal series associated to row n with coefficient A(n+3,q) at each exponent q.",
+      "definitions": "The source row series f_n is the sum of A(n+3,k) z^k over k≥0. PowerSeries.mk of the displayed coefficient function encodes exactly this series with k renamed q.",
+      "dependencies": "The coefficient function uses the frozen signed sum definition and Mathlib PowerSeries.mk over ℝ. All needed row and coefficient indices are natural numbers.",
+      "hypotheses": "The row shift n+3 enforces the source table domain r≥3, while q is a nonnegative integer. Formal series require no analytic convergence assumption.",
+      "nonvacuity": "The constant coefficient in every row series is A(n+3,0)=1 since the sole sine node at q=0 equals one. Each row series is therefore nonzero.",
+      "quantifiers": "The row index n ranges over all natural numbers, including zero. The natural index q of PowerSeries.mk runs through every nonnegative coefficient index.",
+      "scope_and_credit": "OEIS A398690 COMMENTS line 206 specifies the shift and generating series, and OFFSET line 186 begins at zero. This is Chapoton’s entire row family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the prescribed degree is zero and the series factor is 1-z. The constant coefficient is one, so natural degree zero here denotes a nonzero constant polynomial.",
+      "clause": "denominator-and-degree",
+      "conclusion": "The product F_n(z)(1-z)^(n+1) equals the polynomial R_n of degree n. Commutativity matches the manuscript order, with the factor on the right in Lean.",
+      "definitions": "PowerSeries.X is the variable z and (1-PowerSeries.X)^(n+1) is the prescribed denominator factor. R is a Polynomial ℝ coerced into PowerSeries ℝ, and R.natDegree records its degree.",
+      "dependencies": "Mathlib provides multiplication and powers of real formal power series and the polynomial coercion. The target packages the rational-row property as an equality.",
+      "hypotheses": "The only row restriction is n≥0. The denominator has constant coefficient one, so clearing it in the real formal power series ring is equivalent to the stated rational-series representation.",
+      "nonvacuity": "The equality forces R.coeff 0=1 because both multiplied series have constant coefficient one. This excludes the zero polynomial and ensures that degree has its usual meaning.",
+      "quantifiers": "For every natural n the target requires the existence of one real polynomial R with natural degree n and the stated series equality. The same polynomial is used for the reversal clause.",
+      "scope_and_credit": "COMMENTS line 206 states the denominator and polynomial numerator. Exact degree n makes the indexed row convention explicit, supported by the n+1 entries in EXAMPLE lines 258–272 and row extraction in PROG lines 320–324, and expressly registered by the TrureTuring archive. COMMENTS itself says some polynomial, with no separate degree sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes j=0 and j=n, and for even n the middle coefficient compares to itself. For n=0 it reduces to the sole coefficient equality.",
+      "clause": "palindromic-coefficients",
+      "conclusion": "The conclusion is the positive assertion that all row numerators are palindromic. It gives coefficient equality at both endpoints and at every interior index.",
+      "definitions": "For a polynomial of degree n, palindromicity is the equality of the coefficients of z^j and z^(n-j) for all integer indices from zero to n, represented by natural indices under j≤n.",
+      "dependencies": "The only additional operations are Mathlib Polynomial.coeff and natural subtraction under the stated bound. The reversal refers to the polynomial of the preceding existence clause.",
+      "hypotheses": "The bound j≤n guarantees that n-j is the exact nonnegative difference, and every index in the full reverse order is represented.",
+      "nonvacuity": "The constant coefficient is one from the generating-series identity, and reversal at j=0 forces the leading coefficient at n to be one. Hence the asserted row reversal is nonvacuous.",
+      "quantifiers": "For every natural row n and every natural coefficient index j≤n, the target compares coefficients of the same existentially quantified numerator polynomial.",
+      "scope_and_credit": "The explicit conjecture in OEIS A398690 COMMENTS line 208 is attributed to F. Chapoton. The known TrureTuring result at the fixed commit proves this complete universal assertion, including the denominator and degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is part of formal series equality. At n=0 and all other n, the constant term of the denominator is one.",
+      "clause": "formal-series-interpretation",
+      "conclusion": "The rational-series identity is encoded by equality after multiplication by the denominator, an invertible formal series with constant term one.",
+      "definitions": "The manuscript specifies ℝ[[z]], the real formal power series ring. Lean uses PowerSeries ℝ with the real polynomial included by its canonical coercion.",
+      "dependencies": "Mathlib supplies the real formal power series ring and polynomial embedding. The use of real coefficients accommodates the sine formula directly.",
+      "hypotheses": "The generating series and denominator are interpreted formally, so there is no restriction on a numerical value of z and no analytic convergence hypothesis.",
+      "nonvacuity": "A denominator with constant term one is a unit in the real formal power series ring. Thus clearing the denominator retains the described row identity without introducing spurious solutions.",
+      "quantifiers": "The equality of formal series is required for each natural row n. Formal equality in PowerSeries ℝ includes every coefficient index.",
+      "scope_and_credit": "The OEIS COMMENTS line 206 describes a generating series and rational function, while PROG line 304 uses a lazy power series ring. The frozen manuscript specifies the real formal interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the extreme j=0 and j=2q the angles remain strictly inside (0,π). At q=0 both endpoints coincide at the angle π/2.",
+      "clause": "nonzero-sine-arguments",
+      "conclusion": "The frozen auxiliary definition uses the same sine angle and integer power, with total Lean real inverse agreeing with ordinary reciprocal at the nonzero arguments.",
+      "definitions": "The angle is (2j+1)π/(4q+2). With 1≤2j+1≤4q+1 and 4q+2>0 it lies strictly between zero and π.",
+      "dependencies": "The semantics use Real.sin, natural index arithmetic and real integer powers from Mathlib. The angle is exactly the cancelled form of OEIS line 204.",
+      "hypotheses": "The integer exponent 2-r can be negative. The sine is positive on the specified open interval, and the denominator 2q+1 is positive, ensuring all inverses are well-defined in the ordinary real sense.",
+      "nonvacuity": "The strict inequalities follow from the index bounds alone, without a supplementary assumption on n or q. No sine factor vanishes within the indexed sum.",
+      "quantifiers": "For each natural q and each j in the finite sum, the range condition is exactly 0≤j≤2q. Every row uses this same range.",
+      "scope_and_credit": "The frozen definitions and assumptions paragraph explicitly explains the domain of the signed sine sum. Its positivity check confirms the source formula, without narrowing Chapoton’s conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9a1f77af7dfac6301f144379ffe5d73290dad15dd6515a3dbecb899b408ba99",
+  "repository": "lean4human/L4H-20261210-101143-BCE5-chapoton-a398690-palindromic-numerators",
+  "reviewer_operation": "site-review-4E9mLWalxdMM7N8jCdXxHp0H3TZRaK9GD05q089nQKo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independent review of the frozen README and Target against OEIS A398690 source.html lines 186, 202–210, 258–272, 314–324 and 378 covers the full requested proposition and its assumptions. The term-by-term normalization, row shift, universal row index, denominator, exact degree under the intended row convention, reversal over all indices, and the real formal-series interpretation are preserved. The separate row-sum observation at line 210 concerns A000831 and has been recorded as an independent question. Chapoton’s source conjecture and the later fixed TrureTuring proof retain their respective credit.",
+  "source_digest": "529bed4ec6336791e4f4b2e4547054910c609bda49b960a22084b647747396ed",
+  "target_id": "proposition"
+}
