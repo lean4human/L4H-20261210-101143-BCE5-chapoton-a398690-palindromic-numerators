@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101143-BCE5-chapoton-a398690-palindromic-numerators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $r\\ge 3$ and $q\\ge 0$, define the simplified Verlinde sum\n\n$$\nA(r,q)=\\frac{1}{2q+1}\\sum_{j=0}^{2q}(-1)^{rj}\n\\left[\\sin\\left(\\frac{(2j+1)2\\pi}{8q+4}\\right)\\right]^{2-r}.\n$$\n\nFor every nonnegative integer $n$, form the row generating series\n\n$$\nF_n(z)=\\sum_{q\\ge 0} A(n+3,q)z^q.\n$$\n\nIn OEIS A398690, Chapoton writes this series with denominator $(1-z)^{n+1}$ and conjectures that its numerator is palindromic. Show that there is a real polynomial $R_n(z)$ of degree exactly $n$ satisfying\n\n$$\n(1-z)^{n+1}F_n(z)=R_n(z),\n\\qquad\n[z^j]R_n(z)=[z^{n-j}]R_n(z)\\quad(0\\le j\\le n).\n$$",
+          "title": "Chapoton’s palindromic numerator conjecture for OEIS A398690",
+          "value": "The conjecture predicts that the first half of each coefficient row determines its second half."
+        },
+        "zh": {
+          "statement": "对整数 $r\\ge 3$、$q\\ge 0$，定义简化的 Verlinde 和式\n\n$$\nA(r,q)=\\frac{1}{2q+1}\\sum_{j=0}^{2q}(-1)^{rj}\n\\left[\\sin\\left(\\frac{(2j+1)2\\pi}{8q+4}\\right)\\right]^{2-r}.\n$$\n\n对每个非负整数 $n$，定义第 $n$ 行的生成级数\n\n$$\nF_n(z)=\\sum_{q\\ge 0} A(n+3,q)z^q.\n$$\n\nChapoton 在 OEIS A398690 中将此级数写成分母为 $(1-z)^{n+1}$ 的形式，并猜测分子是回文多项式。证明存在次数恰为 $n$ 的实系数多项式 $R_n(z)$，满足\n\n$$\n(1-z)^{n+1}F_n(z)=R_n(z),\n\\qquad\n[z^j]R_n(z)=[z^{n-j}]R_n(z)\\quad(0\\le j\\le n).\n$$",
+          "title": "Chapoton 关于 OEIS A398690 的回文分子猜想",
+          "value": "这条猜想断言，每一行系数的前半部分决定其后半部分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "F. Chapoton"
+        ],
+        "locator": "COMMENTS. The signed sine sum and the generating series for row n precede “Conjecture: The polynomials are palindromic.”",
+        "path": "README.md",
+        "prior_credit": "F. Chapoton conjectured that the row numerators are palindromic in OEIS A398690. The cited TrureTuring theorem proves the generating-series identity, degree exactly n, and coefficient reversal for every row index n.",
+        "revision": "c63b71486b1dcbae5c53985515837238a1219b89",
+        "sha256": "529bed4ec6336791e4f4b2e4547054910c609bda49b960a22084b647747396ed"
+      },
+      "state": "preparing",
+      "target_digest": "4c066a1711c88aba194feb1c2e3caf17eeff36edb62a6c8ec3af7e9176f3c101"
+    }
+  }
 }
