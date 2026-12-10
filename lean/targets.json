@@ -24,6 +24,30 @@
           "value": "这条猜想断言，每一行系数的前半部分决定其后半部分。"
         }
       },
+      "review": {
+        "boundary_cases": "At q=0 the only term is j=0 with sine at π/2, hence A(r,0)=1. The row family contains n=0 and reversal contains both j=0 and j=n, with natural subtraction exact under j≤n.",
+        "correspondence": {
+          "conclusion": "For all natural n, there exists a real polynomial of natural degree n whose embedding equals F_n multiplied by (1-z)^(n+1), with every coefficient at j equal to the coefficient at n-j for 0≤j≤n.",
+          "correspondence": "The decoded English and Chinese statements preserve the same formula contents, quantifiers, signs, exponents, indices and degree assertion. The frozen English README and Target bytes agree with the accepted publication request. The direct Lean declaration has the same auxiliary definition, row shift and result.",
+          "definitions": "A(r,q) unfolds to the real finite sine sum with normalization 1/(2q+1), sign (-1)^(rj), real sine at angle (2j+1)π/(4q+2), and integer exponent 2-r. F_n is the real formal series with coefficient A(n+3,q).",
+          "hypotheses": "The integer bounds r≥3 and q≥0 are represented by the shift from natural n and natural coefficient index q. The finite sum includes 0≤j≤2q, and its sine arguments are strictly inside (0,π).",
+          "reviewer": "site-review-4E9mLWalxdMM7N8jCdXxHp0H3TZRaK9GD05q089nQKo",
+          "scope": "This is the A398690 palindromic numerator conjecture over every row. COMMENTS states a polynomial numerator, and its indexed row convention is evidenced by the n+1 example entries and row program. The exact degree is explicit in the registered archive and frozen target. The distinct row-sum conjecture about A000831 at line 210 remains a separate source question.",
+          "source_statement": "OEIS A398690 COMMENTS lines 204, 206, and 208 give the simplified signed sine sum, the rational row generating series, and the all-row palindromicity conjecture. The frozen manuscript records that conjecture in the row-indexed degree convention."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses Finset.range and finite sums, real sine and integer powers, Polynomial ℝ, PowerSeries.mk, the polynomial coercion and coefficient operations. The registered fixed upstream theorem uses the identical mathematical definitions. Target admission and proof verification are assigned to server CI.",
+        "domains": "The source and frozen manuscript quantify nonnegative integers n and q and integers r≥3. Lean uses naturals with r=n+3 for every row. The sine and polynomial coefficients lie in ℝ and the series in PowerSeries ℝ.",
+        "evidence": {
+          "audit_sha256": "34e59f0e0f800e1381581a688340cf9f942697669ee4dce11e29fefbba09eebe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9a1f77af7dfac6301f144379ffe5d73290dad15dd6515a3dbecb899b408ba99"
+        },
+        "nonvacuity": "Every finite sine sum uses positive denominator and nonzero sine nodes. Each F_n has constant coefficient one, and multiplying by a denominator with constant coefficient one forces the numerator to have constant coefficient one. The existential polynomial is consequently nonzero.",
+        "preparer": "site-publication-c63b71486b1dcbae5c53985515837238a1219b89",
+        "reviewer": "site-review-4E9mLWalxdMM7N8jCdXxHp0H3TZRaK9GD05q089nQKo",
+        "source_sha256": "529bed4ec6336791e4f4b2e4547054910c609bda49b960a22084b647747396ed",
+        "target_digest": "4c066a1711c88aba194feb1c2e3caf17eeff36edb62a6c8ec3af7e9176f3c101"
+      },
       "source": {
         "authors": [
           "F. Chapoton"
@@ -34,7 +58,7 @@
         "revision": "c63b71486b1dcbae5c53985515837238a1219b89",
         "sha256": "529bed4ec6336791e4f4b2e4547054910c609bda49b960a22084b647747396ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4c066a1711c88aba194feb1c2e3caf17eeff36edb62a6c8ec3af7e9176f3c101"
     }
   }
